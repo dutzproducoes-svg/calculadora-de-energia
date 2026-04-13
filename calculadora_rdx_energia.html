@@ -1,0 +1,250 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.header { background: #0C447C; border-radius: var(--border-radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; }
+.header-left h1 { font-size: 18px; font-weight: 500; color: #fff; }
+.header-left p { font-size: 12px; color: #85B7EB; margin-top: 3px; }
+.header-badge { background: #185FA5; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: #B5D4F4; }
+
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 12px; }
+.section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: 12px; }
+
+.input-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.input-row label { font-size: 13px; color: var(--color-text-secondary); width: 180px; flex-shrink: 0; }
+.input-row input[type=range] { flex: 1; }
+.input-row .val { font-size: 14px; font-weight: 500; color: var(--color-text-primary); min-width: 70px; text-align: right; }
+
+.tipo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 4px; }
+.tipo-btn { padding: 9px 4px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; font-size: 12px; font-weight: 500; color: var(--color-text-secondary); cursor: pointer; text-align: center; transition: all 0.12s; }
+.tipo-btn.active { background: #E6F1FB; color: #0C447C; border-color: #85B7EB; }
+
+.band-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 4px; }
+.band-btn { padding: 7px 4px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; font-size: 11px; font-weight: 500; color: var(--color-text-secondary); cursor: pointer; text-align: center; transition: all 0.12s; }
+.band-btn.verde { }
+.band-btn.amarela.active { background: #FAEEDA; color: #633806; border-color: #EF9F27; }
+.band-btn.vermelha1.active { background: #FCEBEB; color: #791F1F; border-color: #E24B4A; }
+.band-btn.vermelha2.active { background: #F7C1C1; color: #501313; border-color: #A32D2D; }
+.band-btn.verde.active { background: #EAF3DE; color: #27500A; border-color: #639922; }
+
+.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.result-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px; }
+.result-card.highlight { background: #E1F5EE; }
+.result-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px; }
+.result-label.hl { color: #0F6E56; }
+.result-val { font-size: 24px; font-weight: 500; color: var(--color-text-primary); }
+.result-val.green { color: #0F6E56; }
+.result-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 3px; }
+.result-sub.green { color: #1D9E75; }
+
+.economy-bar-wrap { margin: 4px 0 12px; }
+.bar-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--color-text-secondary); margin-bottom: 5px; }
+.bar-track { height: 10px; background: var(--color-background-secondary); border-radius: 10px; overflow: hidden; }
+.bar-fill { height: 100%; background: #1D9E75; border-radius: 10px; transition: width 0.4s ease; }
+
+.breakdown-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+.breakdown-table th { font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); text-align: left; padding: 4px 6px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.breakdown-table th:last-child, .breakdown-table td:last-child { text-align: right; }
+.breakdown-table td { padding: 6px 6px; color: var(--color-text-primary); border-bottom: 0.5px solid var(--color-border-tertiary); }
+.breakdown-table tr:last-child td { border-bottom: none; font-weight: 500; }
+.breakdown-table .rdx td { color: #0F6E56; }
+.breakdown-table .diff td { color: #0F6E56; font-weight: 500; }
+
+.info-list { list-style: none; padding: 0; }
+.info-list li { font-size: 12px; color: var(--color-text-secondary); padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+.info-list li:last-child { border-bottom: none; }
+.info-dot { width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; flex-shrink: 0; margin-top: 5px; }
+
+.anual-box { background: #0C447C; border-radius: var(--border-radius-md); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+.anual-box .lbl { font-size: 12px; color: #85B7EB; }
+.anual-box .val { font-size: 22px; font-weight: 500; color: #fff; }
+</style>
+
+<h2 style="position:absolute;left:-9999px">Calculadora de desconto RDX Energia</h2>
+
+<div style="padding: 1rem 0;">
+
+<div class="header">
+  <div class="header-left">
+    <h1>RDX Energia</h1>
+    <p>Simulador de economia na conta de luz</p>
+  </div>
+  <div class="header-badge">até 30% off</div>
+</div>
+
+<div class="card">
+  <div class="section-label">Tipo de ligação</div>
+  <div class="tipo-grid">
+    <button class="tipo-btn active" onclick="setTipo(this,'B1',0)">Residencial (B1)</button>
+    <button class="tipo-btn" onclick="setTipo(this,'B2',0)">Rural (B2)</button>
+    <button class="tipo-btn" onclick="setTipo(this,'B3',0)">Comercial (B3)</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-label">Consumo mensal</div>
+  <div class="input-row">
+    <label>kWh por mês</label>
+    <input type="range" min="50" max="3000" step="10" value="285" id="kwh" oninput="calc()">
+    <span class="val" id="kwh-val">285 kWh</span>
+  </div>
+  <div class="input-row" style="margin-bottom:0">
+    <label>Iluminação pública</label>
+    <input type="range" min="0" max="150" step="1" value="50" id="ip" oninput="calc()">
+    <span class="val" id="ip-val">R$ 50,00</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-label">Bandeira tarifária</div>
+  <div class="band-grid">
+    <button class="band-btn verde active" onclick="setBand(this,0)">Verde</button>
+    <button class="band-btn amarela" onclick="setBand(this,0.01874)">Amarela</button>
+    <button class="band-btn vermelha1" onclick="setBand(this,0.03971)">Vermelha 1</button>
+    <button class="band-btn vermelha2" onclick="setBand(this,0.09492)">Vermelha 2</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-label">Resultado da simulação</div>
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="result-label">Fatura Coelba</div>
+      <div class="result-val" id="r-coelba">R$ 370,61</div>
+      <div class="result-sub" id="r-coelba-kwh">R$ 1,1237/kWh</div>
+    </div>
+    <div class="result-card highlight">
+      <div class="result-label hl">Fatura RDX Energia</div>
+      <div class="result-val green" id="r-rdx">R$ 286,89</div>
+      <div class="result-sub green" id="r-rdx-kwh">R$ 0,7866/kWh</div>
+    </div>
+  </div>
+
+  <div class="economy-bar-wrap">
+    <div class="bar-labels">
+      <span>Economia mensal</span>
+      <span id="bar-pct">22,6%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="bar-fill" style="width:22.6%"></div></div>
+  </div>
+
+  <div class="results-grid" style="margin-bottom:0">
+    <div class="result-card">
+      <div class="result-label">Você economiza/mês</div>
+      <div class="result-val green" id="r-eco">R$ 83,72</div>
+    </div>
+    <div class="anual-box">
+      <div>
+        <div class="lbl">Economia anual</div>
+        <div class="val" id="r-anual">R$ 1.004,64</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-label">Detalhamento da fatura</div>
+  <table class="breakdown-table">
+    <thead>
+      <tr><th>Item</th><th>Coelba</th><th>RDX Energia</th></tr>
+    </thead>
+    <tbody id="breakdown-body">
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <div class="section-label">Informações importantes</div>
+  <ul class="info-list">
+    <li><span class="info-dot"></span>Troca de titularidade para o Consórcio RDX Energia Renovável</li>
+    <li><span class="info-dot"></span>O desconto é percebido a partir da 3ª parcela</li>
+    <li><span class="info-dot"></span>Sem interrupção no fornecimento de energia</li>
+    <li><span class="info-dot"></span>Problemas com falta de energia: contato com a Coelba</li>
+    <li><span class="info-dot"></span>Relatório mensal de consumo e comparativo enviado todo mês</li>
+  </ul>
+</div>
+
+</div>
+
+<script>
+const TARIFA_COELBA_BASE = 1.123745;
+const TARIFA_RDX_BASE = 0.786622;
+const TUSD_GDII = 0.22;
+
+const tarifas = {
+  B1: { coelba: 1.123745, rdx: 0.786622, tusd: 0.22 },
+  B2: { coelba: 1.089200, rdx: 0.762440, tusd: 0.20 },
+  B3: { coelba: 1.123745, rdx: 0.786622, tusd: 0.22 },
+};
+
+let currentTipo = 'B1';
+let currentBand = 0;
+
+function fmt(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+function fmtN(v, d) { return v.toFixed(d).replace('.', ','); }
+
+function setTipo(btn, tipo, _) {
+  currentTipo = tipo;
+  document.querySelectorAll('.tipo-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  calc();
+}
+
+function setBand(btn, val) {
+  currentBand = val;
+  document.querySelectorAll('.band-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  calc();
+}
+
+function calc() {
+  const kwh = parseInt(document.getElementById('kwh').value);
+  const ip = parseFloat(document.getElementById('ip').value);
+  document.getElementById('kwh-val').textContent = kwh + ' kWh';
+  document.getElementById('ip-val').textContent = fmt(ip);
+
+  const t = tarifas[currentTipo];
+  const band = currentBand * kwh;
+
+  const consumo_coelba = kwh * t.coelba;
+  const total_coelba = consumo_coelba + ip + band;
+
+  const tusd_rdx = kwh * t.tusd;
+  const consumo_rdx = kwh * t.rdx;
+  const total_rdx = tusd_rdx + consumo_rdx + ip;
+
+  const eco = total_coelba - total_rdx;
+  const pct = (eco / total_coelba) * 100;
+
+  document.getElementById('r-coelba').textContent = fmt(total_coelba);
+  document.getElementById('r-coelba-kwh').textContent = 'R$ ' + fmtN(t.coelba, 4) + '/kWh';
+  document.getElementById('r-rdx').textContent = fmt(total_rdx);
+  document.getElementById('r-rdx-kwh').textContent = 'R$ ' + fmtN(t.rdx, 4) + '/kWh';
+  document.getElementById('r-eco').textContent = fmt(eco);
+  document.getElementById('r-anual').textContent = fmt(eco * 12);
+
+  const pctClamped = Math.min(Math.max(pct, 0), 100);
+  document.getElementById('bar-pct').textContent = fmtN(pct, 1) + '%';
+  document.getElementById('bar-fill').style.width = pctClamped.toFixed(1) + '%';
+
+  const rows = [
+    ['Consumo TUSD + TE', fmt(consumo_coelba), fmt(consumo_rdx + tusd_rdx)],
+    ['Taxa TUSD GDII', '—', fmt(tusd_rdx)],
+    ['Iluminação pública', fmt(ip), fmt(ip)],
+    currentBand > 0 ? ['Bandeira tarifária', fmt(band), '—'] : null,
+    ['Total da fatura', fmt(total_coelba), fmt(total_rdx)],
+  ].filter(Boolean);
+
+  const tbody = document.getElementById('breakdown-body');
+  tbody.innerHTML = rows.map((r, i) => {
+    const last = i === rows.length - 1;
+    const cls = last ? ' style="font-weight:500"' : '';
+    const c2 = last ? `style="color:#0C447C;font-weight:500"` : '';
+    const c3 = last ? `style="color:#0F6E56;font-weight:500"` : '';
+    return `<tr><td${cls}>${r[0]}</td><td style="text-align:right;${last?'color:#0C447C;font-weight:500':''}">${r[1]}</td><td style="text-align:right;${last?'color:#0F6E56;font-weight:500':''}">${r[2]}</td></tr>`;
+  }).join('');
+}
+
+calc();
+</script>
